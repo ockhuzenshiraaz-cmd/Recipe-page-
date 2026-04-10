@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slow-Roasted Lamb Shoulder — The Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede6d6;
+    --ink: #1a1612;
+    --umber: #6b4c2a;
+    --rust: #b85c38;
+    --sage: #7a8c6e;
+    --gold: #c9963b;
+    --warm-gray: #9c9085;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 48px;
+    border-bottom: 1px solid #d5c9b5;
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    z-index: 100;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .masthead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav { display: flex; gap: 32px; }
+  nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+
+  .hero-text {
+    padding: 80px 64px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #d5c9b5;
+  }
+
+  .category-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--umber);
+  }
+
+  .hero-description {
+    font-size: 1.05rem;
+    color: var(--warm-gray);
+    max-width: 400px;
+    margin-bottom: 44px;
+    line-height: 1.8;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 36px;
+    padding-top: 36px;
+    border-top: 1px solid #d5c9b5;
+  }
+
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+
+  .meta-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .meta-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    background: #2a1f15;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transform: scale(1.04);
+    transition: transform 8s ease;
+  }
+
+  .hero-image:hover img { transform: scale(1); }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 40px;
+    left: -1px;
+    background: var(--rust);
+    color: #fff;
+    padding: 14px 28px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── BODY LAYOUT ── */
+  .recipe-body {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    gap: 80px;
+    animation: fadeUp 0.9s 0.35s ease both;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { position: sticky; top: 100px; align-self: start; }
+
+  .sidebar-section { margin-bottom: 48px; }
+
+  .sidebar-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .ingredient-list { list-style: none; }
+
+  .ingredient-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd5c5;
+    font-size: 0.9rem;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ingredient-list li:last-child { border-bottom: none; }
+
+  .qty {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--umber);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tip-box {
+    background: var(--parchment);
+    border-left: 3px solid var(--gold);
+    padding: 20px 20px;
+    margin-top: 8px;
+  }
+
+  .tip-box p {
+    font-size: 0.85rem;
+    color: var(--umber);
+    line-height: 1.6;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+  }
+
+  /* ── INSTRUCTIONS ── */
+  .instructions {}
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 24px;
+    margin-bottom: 44px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .step.visible { opacity: 1; transform: translateY(0); }
+
+  .step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--parchment);
+    line-height: 1;
+    -webkit-text-stroke: 1px var(--gold);
+    user-select: none;
+    padding-top: 2px;
+  }
+
+  .step-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--umber);
+    margin-bottom: 8px;
+  }
+
+  .step-content p {
+    color: #4a3f35;
+    line-height: 1.85;
+    font-size: 0.95rem;
+  }
+
+  .step-divider {
+    height: 1px;
+    background: linear-gradient(to right, #d5c9b5, transparent);
+    margin-bottom: 44px;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 80px;
+    border-top: 1px solid #d5c9b5;
+    border-bottom: 1px solid #d5c9b5;
+    margin: 16px 0 60px;
+  }
+
+  .pull-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--umber);
+    line-height: 1.4;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .pull-quote cite {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    font-style: normal;
+  }
+
+  /* ── WINE PAIRING ── */
+  .wine-pairing {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px;
+    margin-top: 60px;
+  }
+
+  .wine-pairing .sidebar-title { color: var(--gold); }
+
+  .wine-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #f0e8d8;
+    margin-bottom: 10px;
+  }
+
+  .wine-pairing p {
+    font-size: 0.88rem;
+    color: #a09585;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid #d5c9b5;
+    padding: 36px 48px;
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    header { padding: 18px 24px; }
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-image { height: 52vw; }
+    .hero-text { padding: 48px 24px; border-right: none; border-bottom: 1px solid #d5c9b5; }
+    .recipe-body { grid-template-columns: 1fr; padding: 48px 24px; gap: 48px; }
+    .sidebar { position: static; }
+    .pull-quote { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="masthead" href="#">The Table</a>
+  <nav>
+    <a href="#">Recipes</a>
+    <a href="#">Seasons</a>
+    <a href="#">Wine</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="category-tag">⸻ Sunday Roast</span>
+    <h1>Slow-Roasted<br><em>Lamb Shoulder</em><br>with Harissa</h1>
+    <p class="hero-description">
+      Eight hours in a low oven transforms the toughest cut into something silken and trembling — infused with spice, honey, and preserved lemon.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">Prep</span>
+        <span class="meta-value">25 min</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Cook</span>
+        <span class="meta-value">8 hrs</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Serves</span>
+        <span class="meta-value">6–8</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Difficulty</span>
+        <span class="meta-value">Easy</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=80" alt="Slow-roasted lamb shoulder">
+    <div class="hero-badge">Slow-Cooked · 150 °C</div>
+  </div>
+</section>
+
+<div class="recipe-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <p class="sidebar-title">Ingredients</p>
+      <ul class="ingredient-list">
+        <li><span>Bone-in lamb shoulder</span><span class="qty">2 kg</span></li>
+        <li><span>Rose harissa paste</span><span class="qty">4 tbsp</span></li>
+        <li><span>Garlic cloves, crushed</span><span class="qty">6</span></li>
+        <li><span>Preserved lemon, rind only</span><span class="qty">2</span></li>
+        <li><span>Runny honey</span><span class="qty">2 tbsp</span></li>
+        <li><span>Olive oil</span><span class="qty">3 tbsp</span></li>
+        <li><span>Ground cumin</span><span class="qty">1 tsp</span></li>
+        <li><span>Ground coriander</span><span class="qty">1 tsp</span></li>
+        <li><span>Lamb or chicken stock</span><span class="qty">300 ml</span></li>
+        <li><span>Fresh mint, to serve</span><span class="qty">1 bunch</span></li>
+        <li><span>Pomegranate seeds</span><span class="qty">handful</span></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-title">Chef's Note</p>
+      <div class="tip-box">
+        <p>The shoulder will seem stubbornly firm at the four-hour mark. Resist the urge to raise the heat. By hour seven, it will surrender entirely.</p>
+      </div>
+    </div>
+
+    <div class="wine-pairing">
+      <p class="sidebar-title">Wine Pairing</p>
+      <p class="wine-name">Côtes du Rhône Rouge</p>
+      <p>A grenache-forward blend from the southern Rhône — its earthy depth and dried-herb notes mirror the spice in the marinade beautifully.</p>
+    </div>
+  </aside>
+
+  <!-- INSTRUCTIONS -->
+  <main class="instructions">
+    <h2>Method</h2>
+
+    <div class="step" id="step1">
+      <span class="step-number">01</span>
+      <div class="step-content">
+        <h3>Make the marinade</h3>
+        <p>In a small bowl, combine the harissa paste, crushed garlic, finely sliced preserved lemon rind, honey, olive oil, cumin, and coriander. Season generously with flaked sea salt and freshly cracked black pepper. Stir until it forms a deep, fragrant paste.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="step" id="step2">
+      <span class="step-number">02</span>
+      <div class="step-content">
+        <h3>Score &amp; marinate</h3>
+        <p>Using a sharp knife, make deep cuts all over the lamb shoulder — ten to twelve incisions, reaching the bone where possible. Work the marinade into every cut and over the entire surface. Cover and refrigerate overnight, or for at least four hours. Bring to room temperature one hour before cooking.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="step" id="step3">
+      <span class="step-number">03</span>
+      <div class="step-content">
+        <h3>Prepare the roasting vessel</h3>
+        <p>Preheat your oven to 150 °C (130 °C fan). Pour the stock into a deep roasting tin. Lower the lamb into the tin and cover tightly with two layers of foil, crimping the edges to seal in the steam. The enclosed environment is what produces that extraordinary tenderness.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="pull-quote">
+      <blockquote>"Time is the only ingredient you cannot substitute. Give the lamb the hours it demands."</blockquote>
+      <cite>— The Table Kitchen</cite>
+    </div>
+
+    <div class="step" id="step4">
+      <span class="step-number">04</span>
+      <div class="step-content">
+        <h3>The long roast</h3>
+        <p>Roast for 7 hours without opening the foil. The slow, moist heat breaks down the collagen in the shoulder, transforming it from tough sinew to something gelatinous and giving. The kitchen will smell extraordinary from hour three onwards. Patience is rewarded.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="step" id="step5">
+      <span class="step-number">05</span>
+      <div class="step-content">
+        <h3>Caramelise &amp; rest</h3>
+        <p>Remove the foil and increase the oven to 220 °C. Roast uncovered for a further 20–25 minutes until the surface is darkened and caramelised. Transfer to a board and rest, loosely covered with foil, for at least 20 minutes. The meat will pull apart with nothing more than two forks.</p>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+
+    <div class="step" id="step6">
+      <span class="step-number">06</span>
+      <div class="step-content">
+        <h3>To serve</h3>
+        <p>Pull the lamb apart directly in its tin, letting the shredded meat absorb the spiced cooking juices. Pile onto a large platter and scatter over pomegranate seeds and torn fresh mint leaves. Serve with flatbreads, labneh, and a simple cucumber salad alongside.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  © The Table — Seasonal Recipes &amp; Considered Cooking
+</footer>
+
+<script>
+  // Scroll-triggered step reveals
+  const steps = document.querySelectorAll('.step');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Stagger based on index
+        const idx = [...steps].indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  steps.forEach(step => observer.observe(step));
+</script>
+</body>
+</html>
